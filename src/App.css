@@ -1,0 +1,370 @@
+.App {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.welcome-screen {
+  width: 100%;
+  max-width: 1200px;
+  padding: 20px;
+}
+
+.welcome-card {
+  background: linear-gradient(145deg, #1e1e1e 0%, #2a2a2a 100%);
+  border-radius: 25px;
+  padding: 50px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.welcome-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.welcome-header h1 {
+  background: linear-gradient(135deg, #00d4ff 0%, #0099ff 50%, #0066ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 3rem;
+  margin-bottom: 15px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.subtitle {
+  color: #b0b0b0;
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.game-description {
+  background: linear-gradient(135deg, #2d2d2d 0%, #3a3a3a 100%);
+  padding: 30px;
+  border-radius: 20px;
+  margin-bottom: 40px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.game-description h2 {
+  background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.game-description p {
+  color: #c0c0c0;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.rounds-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.round-info-card {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  padding: 30px;
+  border-radius: 20px;
+  color: white;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: default;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.round-info-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #00d4ff 0%, #0099ff 50%, #0066ff 100%);
+}
+
+.round-info-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 150, 255, 0.3);
+  border-color: rgba(0, 150, 255, 0.3);
+}
+
+.round-icon {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  display: none;
+}
+
+.round-info-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.round-info-card p {
+  font-size: 1rem;
+  margin-bottom: 15px;
+  opacity: 0.85;
+  color: #d0d0d0;
+}
+
+.points {
+  display: inline-block;
+  background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.game-features {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+  padding: 25px;
+  background: linear-gradient(135deg, #252525 0%, #2f2f2f 100%);
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #c0c0c0;
+  font-size: 1.1rem;
+}
+
+.feature-icon {
+  font-size: 1.8rem;
+  display: none;
+}
+
+.start-button {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto 30px;
+  background: linear-gradient(135deg, #00d4ff 0%, #0099ff 50%, #0066ff 100%);
+  color: white;
+  border: none;
+  padding: 20px 50px;
+  font-size: 1.5rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0, 150, 255, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.start-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.start-button:hover::before {
+  left: 100%;
+}
+
+.start-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(0, 150, 255, 0.5);
+}
+
+.start-button:active {
+  transform: translateY(0);
+}
+
+.footer-info {
+  text-align: center;
+  color: #808080;
+  font-size: 0.95rem;
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-info p {
+  margin: 5px 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .welcome-card {
+    padding: 30px 20px;
+  }
+
+  .welcome-header h1 {
+    font-size: 2.2rem;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+  }
+
+  .game-description {
+    padding: 20px;
+  }
+
+  .game-description h2 {
+    font-size: 1.5rem;
+  }
+
+  .game-description p {
+    font-size: 1rem;
+  }
+
+  .rounds-info {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .round-info-card {
+    padding: 25px;
+  }
+
+  .game-features {
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .start-button {
+    font-size: 1.3rem;
+    padding: 18px 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .welcome-screen {
+    padding: 10px;
+  }
+
+  .welcome-card {
+    padding: 25px 15px;
+    border-radius: 20px;
+  }
+
+  .welcome-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .game-description {
+    padding: 20px 15px;
+  }
+
+  .game-description h2 {
+    font-size: 1.3rem;
+  }
+
+  .game-description p {
+    font-size: 0.95rem;
+  }
+
+  .round-info-card {
+    padding: 20px;
+  }
+
+  .round-icon {
+    font-size: 2rem;
+  }
+
+  .round-info-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .round-info-card p {
+    font-size: 0.9rem;
+  }
+
+  .points {
+    font-size: 0.85rem;
+    padding: 6px 12px;
+  }
+
+  .feature {
+    font-size: 1rem;
+  }
+
+  .feature-icon {
+    font-size: 1.5rem;
+  }
+
+  .start-button {
+    font-size: 1.1rem;
+    padding: 15px 35px;
+  }
+
+  .footer-info {
+    font-size: 0.85rem;
+  }
+}
+
+/* Animasyonlar */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.welcome-card {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.round-info-card {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.round-info-card:nth-child(1) {
+  animation-delay: 0.1s;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+.round-info-card:nth-child(2) {
+  animation-delay: 0.2s;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+.round-info-card:nth-child(3) {
+  animation-delay: 0.3s;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
