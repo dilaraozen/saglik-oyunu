@@ -1,4 +1,68 @@
 // Sağlık Bilgi Sistemleri Terimleri ve Açıklamaları
+
+// Anatomi Terimleri (Türkçe)
+export const anatomiTerimleri = {
+  "1_genel_anatomik_yonelim_ve_konum": [
+    { "terim": "Anterior", "aciklama": "Ön, ön tarafta bulunan." },
+    { "terim": "Posterior", "aciklama": "Arka, arka tarafta bulunan." },
+    { "terim": "Superior", "aciklama": "Üst, yukarıda olan." },
+    { "terim": "Inferior", "aciklama": "Alt, aşağıda olan." },
+    { "terim": "Medial", "aciklama": "İç yan, orta hatta yakın olan." },
+    { "terim": "Lateral", "aciklama": "Dış yan, orta hattan uzak olan." },
+    { "terim": "Proksimal", "aciklama": "Gövdeye veya başlangıç noktasına yakın olan." },
+    { "terim": "Distal", "aciklama": "Gövdeden veya başlangıç noktasından uzak olan." },
+    { "terim": "Süperfisyal", "aciklama": "Yüzeyel, deriye yakın." },
+    { "terim": "Profundus", "aciklama": "Derin, iç tarafta." }
+  ],
+  "2_iskelet_ve_kas_sistemi": [
+    { "terim": "Os (Osteo)", "aciklama": "Kemik." },
+    { "terim": "Articulatio", "aciklama": "Eklem." },
+    { "terim": "Musculus", "aciklama": "Kas." },
+    { "terim": "Tendon", "aciklama": "Kasları kemiğe bağlayan sert bağ dokusu." },
+    { "terim": "Ligament", "aciklama": "Kemikleri birbirine bağlayan bağ." },
+    { "terim": "Vertebra", "aciklama": "Omur kemiği." },
+    { "terim": "Costae", "aciklama": "Kaburga kemikleri." },
+    { "terim": "Clavicula", "aciklama": "Köprücük kemiği." },
+    { "terim": "Scapula", "aciklama": "Kürek kemiği." },
+    { "terim": "Femur", "aciklama": "Uyluk kemiği (vücudun en uzun kemiği)." },
+    { "terim": "Patella", "aciklama": "Diz kapağı." },
+    { "terim": "Kıkırdak (Cartilago)", "aciklama": "Esnek destek dokusu." }
+  ],
+  "3_dolasim_ve_solunum_sistemi": [
+    { "terim": "Arter", "aciklama": "Atardamar." },
+    { "terim": "Ven", "aciklama": "Toplardamar." },
+    { "terim": "Kapiller", "aciklama": "Kılcal damar." },
+    { "terim": "Aort", "aciklama": "Vücudun en büyük atardamarı." },
+    { "terim": "Atrium", "aciklama": "Kalbin kulakçığı." },
+    { "terim": "Ventrikül", "aciklama": "Kalbin karıncığı." },
+    { "terim": "Miyokard", "aciklama": "Kalp kası tabakası." },
+    { "terim": "Trakea", "aciklama": "Soluk borusu." },
+    { "terim": "Bronş", "aciklama": "Soluk borusunun akciğerlere ayrılan kolları." },
+    { "terim": "Alveol", "aciklama": "Akciğerlerde gaz değişiminin yapıldığı hava kesecikleri." },
+    { "terim": "Diyafram", "aciklama": "Göğüs ve karın boşluğunu ayıran ana solunum kası." },
+    { "terim": "Plevra", "aciklama": "Akciğer zarı." }
+  ],
+  "4_sinir_sistemi": [
+    { "terim": "Serebrum", "aciklama": "Büyük beyin." },
+    { "terim": "Serebellum", "aciklama": "Beyincik." },
+    { "terim": "Medulla Spinalis", "aciklama": "Omurilik." },
+    { "terim": "Nöron", "aciklama": "Sinir hücresi." },
+    { "terim": "Sinaps", "aciklama": "İki sinir hücresi arasındaki bağlantı noktası." },
+    { "terim": "Korteks", "aciklama": "Beynin dış kabuk tabakası." },
+    { "terim": "Hipotalamus", "aciklama": "Vücut dengesini (homeostazi) sağlayan beyin bölgesi." }
+  ],
+  "5_sindirim_ve_bosaltim_sistemi": [
+    { "terim": "Özofagus", "aciklama": "Yemek borusu." },
+    { "terim": "Gaster", "aciklama": "Mide." },
+    { "terim": "İntestinum", "aciklama": "Bağırsak." },
+    { "terim": "Hepar", "aciklama": "Karaciğer." },
+    { "terim": "Vezika Biliaris", "aciklama": "Safra kesesi." },
+    { "terim": "Pankreas", "aciklama": "Hem hormon hem enzim salgılayan bez." },
+    { "terim": "Ren", "aciklama": "Böbrek." },
+    { "terim": "Ureter", "aciklama": "Böbrekten mesaneye idrar taşıyan boru." },
+    { "terim": "Vezika Ürinaria", "aciklama": "İdrar torbası (Mesane)." }
+  ]
+};
 export const healthTerms = [
   // Grup 1: Temel Sistemler ve Standartlar
   {
@@ -285,9 +349,30 @@ export function getRandomRecommendations() {
   return shuffled.slice(0, 10);
 }
 
-// Rastgele terim seç
-export function getRandomTerms(count) {
-  const shuffled = [...healthTerms].sort(() => Math.random() - 0.5);
+
+// Anatomi terimlerini healthTerms formatına dönüştür
+function flattenAnatomiTerms() {
+  const result = [];
+  let id = 1001; // Sağlık terimlerinden ayırmak için yüksekten başlat
+  for (const kategori in anatomiTerimleri) {
+    for (const t of anatomiTerimleri[kategori]) {
+      result.push({
+        id: id++,
+        term: t.terim,
+        definition: t.aciklama
+      });
+    }
+  }
+  return result;
+}
+
+// Rastgele terim seç (hem sağlık hem anatomi terimleri dahil)
+export function getRandomTerms(count, includeAnatomi = true) {
+  let allTerms = [...healthTerms];
+  if (includeAnatomi) {
+    allTerms = allTerms.concat(flattenAnatomiTerms());
+  }
+  const shuffled = allTerms.sort(() => Math.random() - 0.5);
   return shuffled.slice(0, count);
 }
 
